@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محرر PDF - Text to PDF Converter</title>
+    <link rel="stylesheet" href="style.css"> <!-- Google Fonts for Arabic -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Tajawal:wght@300;400;500;700&family=Amiri:wght@400;700&family=Noto+Sans+Arabic:wght@300;400;600;700&display=swap"
+        rel="stylesheet"> <!-- jsPDF Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- Amiri Font for jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body> <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo-section">
+                <div class="logo-icon"> <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg> </div>
+                <div class="logo-text">
+                    <h1>محرر PDF</h1>
+                    <p>حول نصوصك إلى ملفات PDF احترافية</p>
+                </div>
+            </div> <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode"> <svg class="sun-icon"
+                    width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg> <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg> </button>
+        </div>
+    </header> <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="editor-layout"> <!-- Main Editor Area -->
+                <div class="editor-section">
+                    <div class="editor-card">
+                        <div class="editor-header">
+                            <h2>محرر النص</h2>
+                            <div class="editor-actions"> <input type="file" id="fileInput" accept=".txt"
+                                    style="display: none;"> <button class="btn btn-outline" id="uploadBtn"> <svg
+                                        width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="17 8 12 3 7 8"></polyline>
+                                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                                    </svg> <span>رفع ملف TXT</span> </button> <button class="btn btn-primary"
+                                    id="downloadBtn"> <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="7 10 12 15 17 10"></polyline>
+                                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                                    </svg> <span>تحميل PDF</span> </button> </div>
+                        </div>
+                        <div class="editor-body"> <textarea id="textEditor" class="text-editor"
+                                placeholder="اكتب نصك هنا أو قم برفع ملف TXT..."></textarea> </div>
+                    </div>
+                </div> <!-- Settings Sidebar -->
+                <aside class="settings-sidebar">
+                    <div class="settings-card">
+                        <div class="settings-header">
+                            <h2>إعدادات التنسيق</h2>
+                        </div>
+                        <div class="settings-body"> <!-- Title -->
+                            <div class="setting-group"> <label class="setting-label"> <svg width="16" height="16"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="4 7 4 4 20 4 20 7"></polyline>
+                                        <line x1="9" y1="20" x2="15" y2="20"></line>
+                                        <line x1="12" y1="4" x2="12" y2="20"></line>
+                                    </svg> <span>عنوان المستند</span> </label> <input type="text" id="docTitle"
+                                    class="input" placeholder="أدخل عنوان المستند"> </div> <!-- Font Family -->
+                            <div class="setting-group"> <label class="setting-label"> <svg width="16" height="16"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="4 7 4 4 20 4 20 7"></polyline>
+                                        <line x1="9" y1="20" x2="15" y2="20"></line>
+                                        <line x1="12" y1="4" x2="12" y2="20"></line>
+                                    </svg> <span>نوع الخط</span> </label> <select id="fontFamily" class="select">
+                                    <option value="Cairo">Cairo</option>
+                                    <option value="Tajawal">Tajawal</option>
+                                    <option value="Amiri">Amiri</option>
+                                    <option value="Noto Sans Arabic">Noto Sans Arabic</option>
+                                </select> </div> <!-- Font Size -->
+                            <div class="setting-group"> <label class="setting-label"> <span>حجم الخط</span> <span
+                                        class="setting-value" id="fontSizeValue">16px</span> </label> <input
+                                    type="range" id="fontSize" class="slider" min="10" max="32" value="16"> </div>
+                            <!-- Font Color -->
+                            <div class="setting-group"> <label class="setting-label"> <svg width="16" height="16"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                                    </svg> <span>لون الخط</span> </label>
+                                <div class="color-picker-group"> <input type="color" id="fontColor" class="color-input"
+                                        value="#000000"> <input type="text" id="fontColorText" class="input color-text"
+                                        value="#000000"> </div>
+                            </div> <!-- Text Direction -->
+                            <div class="setting-group"> <label class="setting-label"> <svg width="16" height="16"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                        <line x1="3" y1="9" x2="21" y2="9"></line>
+                                        <line x1="9" y1="21" x2="9" y2="9"></line>
+                                    </svg> <span>اتجاه النص</span> </label> <select id="textDirection" class="select">
+                                    <option value="rtl">من اليمين إلى اليسار (RTL)</option>
+                                    <option value="ltr">من اليسار إلى اليمين (LTR)</option>
+                                </select> </div> <!-- Margins -->
+                            <div class="setting-group"> <label class="setting-label"> <svg width="16" height="16"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                    </svg> <span>الهوامش (مم)</span> </label>
+                                <div class="margins-grid">
+                                    <div class="margin-input"> <label class="margin-label">أعلى</label> <input
+                                            type="number" id="marginTop" class="input" value="20" min="0" max="50">
+                                    </div>
+                                    <div class="margin-input"> <label class="margin-label">أسفل</label> <input
+                                            type="number" id="marginBottom" class="input" value="20" min="0" max="50">
+                                    </div>
+                                    <div class="margin-input"> <label class="margin-label">يسار</label> <input
+                                            type="number" id="marginLeft" class="input" value="20" min="0" max="50">
+                                    </div>
+                                    <div class="margin-input"> <label class="margin-label">يمين</label> <input
+                                            type="number" id="marginRight" class="input" value="20" min="0" max="50">
+                                    </div>
+                                </div>
+                            </div> <!-- Page Numbers -->
+                            <div class="setting-group"> <label class="setting-label"> <svg width="16" height="16"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="4" y1="9" x2="20" y2="9"></line>
+                                        <line x1="4" y1="15" x2="20" y2="15"></line>
+                                        <line x1="10" y1="3" x2="8" y2="21"></line>
+                                        <line x1="16" y1="3" x2="14" y2="21"></line>
+                                    </svg> <span>ترقيم الصفحات</span> </label> <label class="toggle-switch"> <input
+                                        type="checkbox" id="pageNumbers" checked> <span class="toggle-slider"></span>
+                                </label> </div> <!-- Background Color -->
+                            <div class="setting-group"> <label class="setting-label"> <svg width="16" height="16"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                                    </svg> <span>لون الخلفية</span> </label>
+                                <div class="color-picker-group"> <input type="color" id="bgColor" class="color-input"
+                                        value="#ffffff"> <input type="text" id="bgColorText" class="input color-text"
+                                        value="#ffffff"> </div>
+                            </div> <!-- Background Image -->
+                            <div class="setting-group"> <label class="setting-label"> <svg width="16" height="16"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                        <polyline points="21 15 16 10 5 21"></polyline>
+                                    </svg> <span>صورة الخلفية</span> </label> <input type="file" id="bgImageInput"
+                                    accept="image/*" style="display: none;"> <button class="btn btn-outline btn-full"
+                                    id="uploadBgImageBtn"> <span id="bgImageBtnText">رفع صورة</span> </button> <button
+                                    class="btn btn-outline btn-full" id="removeBgImageBtn"
+                                    style="display: none; margin-top: 8px;"> إزالة الصورة </button> </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main> <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-content"> <svg class="toast-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <div class="toast-text">
+                <div class="toast-title" id="toastTitle">نجح</div>
+                <div class="toast-description" id="toastDescription">تمت العملية بنجاح</div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,292 @@
+:root {
+    /* Light Mode Colors */
+    --bg-primary: linear-gradient(135deg, #f0fdfa 0%, #ecfdf5 50%, #e0f2fe 100%);
+    --bg-secondary: rgba(255, 255, 255, 0.9);
+    --bg-card: #ffffff;
+    --bg-input: #f9fafb;
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+    --border-color: #e5e7eb;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+              0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+                 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+    /* Accent */
+    --primary-color: #14b8a6;
+    --primary-hover: #0d9488;
+    --gradient-primary: linear-gradient(135deg, #14b8a6 0%, #10b981 100%);
+
+    /* Transition */
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ✅ FIX: dark mode مرتبط بالـ body */
+body.dark-mode {
+    --bg-primary: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+    --bg-secondary: rgba(31, 41, 55, 0.9);
+    --bg-card: #1f2937;
+    --bg-input: #111827;
+    --text-primary: #f9fafb;
+    --text-secondary: #9ca3af;
+    --border-color: #374151;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3),
+              0 2px 4px -1px rgba(0, 0, 0, 0.2);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4),
+                 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    transition: var(--transition);
+}
+
+/* ================= HEADER ================= */
+.header {
+    background: var(--bg-secondary);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.container {
+    max-width: 1400px;
+    margin: auto;
+    padding: 0 1.5rem;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.logo-section {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.logo-icon {
+    background: var(--gradient-primary);
+    padding: 0.75rem;
+    border-radius: 12px;
+    color: white;
+    box-shadow: var(--shadow);
+}
+
+.logo-text h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.logo-text p {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.theme-toggle {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    padding: 0.75rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+/* ✅ FIX: icons */
+.sun-icon,
+.moon-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.sun-icon { display: none; }
+.dark-mode .sun-icon { display: block; }
+.dark-mode .moon-icon { display: none; }
+
+/* ================= LAYOUT ================= */
+.main-content {
+    padding: 2rem 0;
+}
+
+.editor-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 1.5rem;
+}
+
+/* ================= EDITOR ================= */
+.editor-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    animation: fadeIn 0.5s ease;
+}
+
+.editor-header {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+}
+
+.editor-body {
+    padding: 1.5rem;
+}
+
+.text-editor {
+    width: 100%;
+    min-height: 600px;
+    padding: 1.25rem;
+    font-size: 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-input);
+    color: var(--text-primary);
+    resize: vertical;
+    font-family: 'Cairo', sans-serif;
+
+    /* ✅ FIX: background image */
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+.text-editor:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(20,184,166,.1);
+}
+
+/* ================= SIDEBAR ================= */
+.settings-card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-lg);
+    position: sticky;
+    top: 6rem;
+    animation: fadeIn 0.5s ease;
+}
+
+.settings-body {
+    padding: 1.5rem;
+    max-height: calc(100vh - 250px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-color) var(--bg-input);
+
+    /* ✅ FIX */
+    scrollbar-gutter: stable;
+}
+
+/* ================= FORM ================= */
+.input,
+.select {
+    width: 100%;
+    padding: 0.625rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-input);
+    color: var(--text-primary);
+}
+
+.input:focus,
+.select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* ================= BUTTONS ================= */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: var(--transition);
+    font-family: 'Cairo', sans-serif;
+
+    /* ✅ FIX mobile */
+    min-height: 42px;
+}
+
+.btn-primary {
+    background: var(--gradient-primary);
+    color: #fff;
+}
+
+.btn-outline {
+    border: 1px solid var(--border-color);
+    background: transparent;
+}
+
+/* ================= TOAST ================= */
+.toast {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: var(--shadow-lg);
+    transform: translateY(150%);
+    transition: transform .3s ease;
+}
+
+.toast.show {
+    transform: translateY(0);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width:1024px) {
+    .editor-layout {
+        grid-template-columns: 1fr;
+    }
+    .settings-card {
+        position: relative;
+        top: 0;
+    }
+}
+
+@media (max-width:640px) {
+    .btn {
+        width: 100%;
+    }
+    .text-editor {
+        min-height: 400px;
+        font-size: .875rem;
+    }
+}
+
+/* ================= ANIMATION ================= */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= PRINT ================= */
+@media print {
+    .header,
+    .settings-card {
+        display: none;
+    }
+}
